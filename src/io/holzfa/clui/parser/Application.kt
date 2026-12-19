@@ -1,7 +1,9 @@
 package io.holzfa.clui.parser
 
 abstract class Application {
-    fun parse(args: Array<String>) {
+    internal val options = mutableMapOf<Name, OptionProperty<*>>()
 
+    fun parse(args: Array<String>) {
+        
     }
 }

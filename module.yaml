@@ -1,2 +1,5 @@
 product:
   type: jvm/app
+
+dependencies:
+  - $kotlin.reflect
