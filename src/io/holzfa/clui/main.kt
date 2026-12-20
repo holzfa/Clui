@@ -1,20 +1,25 @@
 package io.holzfa.clui
 
-import io.holzfa.clui.parser.Application
-import io.holzfa.clui.parser.Name
-import io.holzfa.clui.parser.Option
-import io.holzfa.clui.parser.annotations.App
-import io.holzfa.clui.parser.annotations.Metadata
 import io.holzfa.clui.terminal.Terminal
+import io.holzfa.clui.parser.*
+import io.holzfa.clui.parser.annotations.*
+import io.holzfa.clui.terminal.Terminal.chime
 
-fun main(args: Array<String>) = with(Terminal()) {
+fun main(args: Array<String>) {
     Clui.parse(args)
 
-    println(Clui.run.value)
+    if (Clui.errors.none()) {
+        Terminal.chime()
+
+        Clui.compile.ifSet { println(it) }
+    }
 }
 
 @App("Clui", "0.4.1")
 object Clui: Application() {
-    @Metadata("Runs the specified program")
-    val run by Option.ValueFlag(Name("run", 'r'))
+    @Metadata("Runs the specified project.")
+    val run by Option.Value("--run; -r")
+
+    @Metadata("Compiles the specified project into an executable or library.")
+    val compile by Option.Values("--compile; -c; build")
 }

@@ -1,6 +1,10 @@
+@file:Suppress("NOTHING_TO_INLINE")
+
 package io.holzfa.clui.terminal.style.colors
 
 import io.holzfa.clui.terminal.AnsiStyle
+import io.holzfa.clui.terminal.Terminal
+import io.holzfa.clui.terminal.style.Style
 
 enum class Colors: AnsiStyle {
     Black { override val start = "30"; override val end = "39" },
@@ -20,5 +24,5 @@ enum class Colors: AnsiStyle {
     MagentaBg { override val start = "45"; override val end = "49" },
     CyanBg { override val start = "46"; override val end = "49" },
     WhiteBg { override val start = "47"; override val end = "49" },
-    DefaultBg { override val start = "49" },
+    DefaultBg { override val start = "49" };
 }
