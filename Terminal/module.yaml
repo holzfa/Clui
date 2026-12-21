@@ -1,1 +1,12 @@
 product: jvm/lib
+
+
+repositories: 
+  - url: mavenLocal
+    publish: true
+    
+settings: 
+  publishing: 
+    enabled: true
+    group: com.github.holzfa.Clui
+    version: 0.2.1

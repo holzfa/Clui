@@ -6,6 +6,8 @@ import io.holzfa.clui.tui.widgets.Cell
 import io.holzfa.clui.tui.widgets.FrameBuffer
 import io.holzfa.clui.tui.widgets.Rect
 import io.holzfa.clui.tui.widgets.Size
+import io.holzfa.clui.tui.widgets.WidgetApplier
+import io.holzfa.clui.tui.widgets.nodes.BoxWidget
 import io.holzfa.clui.tui.widgets.scopes.TuiScope
 import java.io.InputStream
 import java.io.PrintStream
@@ -24,8 +26,8 @@ class Tui(
     private var lastFrame: FrameBuffer? = null
 
     fun render(content: TuiScope.() -> Unit) {
-        val root = _root_ide_package_.io.holzfa.clui.tui.widgets.nodes.BoxWidget()
-        val widgetApplier = _root_ide_package_.io.holzfa.clui.tui.widgets.WidgetApplier(root)
+        val root = BoxWidget()
+        val widgetApplier = WidgetApplier(root)
         TuiScope(widgetApplier).content()
 
         root.measure()
