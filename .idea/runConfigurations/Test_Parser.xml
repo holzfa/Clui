@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Test Parser" type="Amper.Run">
+    <option name="command" value="test" />
+    <EXTENSION ID="amper.test.command">
+      <modules>
+        <option value="Parser" />
+      </modules>
+    </EXTENSION>
+    <method v="2" />
+  </configuration>
+</component>

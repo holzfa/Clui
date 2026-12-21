@@ -1,0 +1,4 @@
+modules: 
+  - Parser
+  - Terminal
+  - Tui
