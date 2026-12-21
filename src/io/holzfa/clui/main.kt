@@ -4,6 +4,7 @@ import io.holzfa.clui.terminal.Terminal
 import io.holzfa.clui.parser.*
 import io.holzfa.clui.parser.annotations.*
 import io.holzfa.clui.terminal.Terminal.chime
+import io.holzfa.clui.terminal.widgets.RenderTui
 
 fun main(args: Array<String>) = with(Terminal) {
     Clui.parse(args)
@@ -11,6 +12,10 @@ fun main(args: Array<String>) = with(Terminal) {
     if (Clui.errors.none()) {
         if (Clui.help.isSet || !Clui.anySet()) {
             println(Clui.helpMessage)
+        }
+
+        RenderTui {
+            Text("WoW")
         }
     }
 }

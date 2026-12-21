@@ -4,7 +4,7 @@ annotation class App(
     val name: String = "",
     val command: String = "",
     val version: String = "",
-    val showHeader: Boolean = true,
+    val showHeader: Boolean = false,
     val showVersion: Boolean = false,
     val showUsage: Boolean = true,
 )
