@@ -4,7 +4,10 @@ import io.holzfa.clui.terminal.AnsiStyle
 import io.holzfa.clui.terminal.style.colors.Colors
 
 class Style(vararg val styles: AnsiStyle) {
-    fun use(text: String) = "\u001B[${styles.mapNotNull { val c = it.start; c.ifBlank { null } }.joinToString(";")}m${text}\u001B[${styles.mapNotNull { val c = it.end; c.ifBlank { null } }.joinToString(";")}m"
+    val start: String = "\u001B[${styles.mapNotNull { val c = it.start; c.ifBlank { null } }.joinToString(";")}m"
+    val end: String = "\u001B[${styles.mapNotNull { val c = it.end; c.ifBlank { null } }.joinToString(";")}m"
+
+    fun use(text: String) = "$start$text$end"
 
     override fun toString(): String = "\u001B[${
         styles.mapNotNull { 
@@ -21,7 +24,7 @@ class Style(vararg val styles: AnsiStyle) {
         val magenta get() = Style(Colors.Magenta)
         val cyan get() = Style(Colors.Cyan)
         val white get() = Style(Colors.White)
-        val default get() = Style(Colors.Default)
+        val default get() = Style(Colors.Default, Colors.DefaultBg)
 
         val blackBg get() = Style(Colors.BlackBg)
         val redBg get() = Style(Colors.RedBg)
@@ -31,7 +34,6 @@ class Style(vararg val styles: AnsiStyle) {
         val magentaBg get() = Style(Colors.MagentaBg)
         val cyanBg get() = Style(Colors.CyanBg)
         val whiteBg get() = Style(Colors.WhiteBg)
-        val defaultBg get() = Style(Colors.DefaultBg)
 
 
         val bold = Style(Styles.Bold)

@@ -11,6 +11,8 @@ import kotlin.reflect.full.findAnnotation
 import kotlin.text.startsWith
 
 abstract class Application {
+    val terminal = Terminal()
+
     val values: List<String>
         field = mutableListOf()
 
@@ -88,7 +90,7 @@ abstract class Application {
             }
         }
 
-        if (errors.isNotEmpty()) with (Terminal) {
+        if (errors.isNotEmpty()) with (terminal) {
             for (error in errors) {
                 println(red(error))
             }
