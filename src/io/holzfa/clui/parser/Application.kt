@@ -2,7 +2,12 @@
 
 package io.holzfa.clui.parser
 
+import io.holzfa.clui.indent
+import io.holzfa.clui.parser.annotations.App
+import io.holzfa.clui.parser.annotations.commandOrName
 import io.holzfa.clui.terminal.Terminal
+import io.holzfa.clui.use
+import kotlin.reflect.full.findAnnotation
 import kotlin.text.startsWith
 
 abstract class Application {
@@ -13,6 +18,9 @@ abstract class Application {
         field = mutableListOf()
 
     internal val options = mutableMapOf<String, OptionProperty<*>>()
+    internal val groupedOptions get() = options.entries.groupBy { it.value }.map { it.value.map { name ->  name.key }.toSet() to it.key }.toMap()
+
+    val meta = this::class.findAnnotation<App>() ?: App()
 
     fun parse(args: Array<String>) {
         var idx = 0
@@ -86,6 +94,26 @@ abstract class Application {
             }
         }
     }
+
+    fun anySet() = options.any { it.value.isSet }
+
+    open val usageMessage: String = "Usage: ${meta.commandOrName()} [options]"
+
+    val helpMessage: String get() {
+        var result = (if (meta.showHeader) {
+            if (meta.showVersion) "${meta.name} ${meta.version}"
+            else meta.name
+        } else "") + "\n"
+
+        result += meta.showUsage.use("${usageMessage}\n")
+
+        for ([names, option] in groupedOptions) {
+            result += indent("${names.joinToString(separator = "/")}: ${option.meta?.helpMessage.orEmpty()}\n")
+        }
+
+        return result
+    }
+
 
     private inline fun unknown(option: String): String = "Unknown option: '$option'"
     private inline fun missing(option: String): String = "Missing arguments for: '$option'"

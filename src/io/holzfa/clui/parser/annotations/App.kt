@@ -2,5 +2,11 @@ package io.holzfa.clui.parser.annotations
 
 annotation class App(
     val name: String = "",
-    val version: String = ""
+    val command: String = "",
+    val version: String = "",
+    val showHeader: Boolean = true,
+    val showVersion: Boolean = false,
+    val showUsage: Boolean = true,
 )
+
+fun App.commandOrName() = command.ifEmpty { name }
